@@ -5,16 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SIGADIS CPP</title>
   
-  <!-- Import Font Rubik dari Google Fonts -->
+  <!-- Import Font Open Sans dari Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { 
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    html, body { 
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
       background: #ffffff; 
-      font-family: 'Inter', sans-serif; 
+      font-family: 'Open Sans', sans-serif; 
     }
 
     .splash {
@@ -23,9 +31,14 @@
       align-items: center; 
       justify-content: center;
       height: 100vh; 
-      gap: 1rem;
+      width: 100vw;
+      gap: 0.75rem;
       background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
-      transition: opacity .5s;
+      transition: opacity 0.5s ease;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
     }
 
     .splash-logo img {
@@ -37,8 +50,8 @@
 
     .splash-title {
       color: #005b96; /* Biru khas PLN */
-      font-size: .90rem;
-      font-weight: 400; 
+      font-size: 1rem;
+      font-weight: 700; 
       letter-spacing: 1.5px;
       text-align: center;
       padding: 0 1rem;
@@ -46,11 +59,23 @@
 
     .splash-sub { 
       color: #0284c7; /* Biru cerah */
-      font-size: .95rem; 
-      font-weight: 100;
+      font-size: 0.85rem; 
+      font-weight: 400;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      margin-top: 0.5rem;
+      width: 32px;
+      height: 32px;
+      border: 3px solid #dbeafe;
+      border-top-color: #0284c7;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { 
+      to { transform: rotate(360deg); } 
+    }
 
     iframe {
       display: none; 
@@ -64,11 +89,10 @@
 
 <div class="splash" id="splash">
   <div class="splash-logo">
-    <!-- Logo Resmi PT PLN (Persero) -->
     <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Logo_PLN.svg" alt="Logo PT PLN (Persero)">
   </div>
   <div class="splash-title">UP3 CEMPAKA PUTIH</div>
-  <div class="splash-sub"> </div>
+  <div class="splash-sub">Memuat aplikasi SIGADIS...</div>
   <div class="spinner"></div>
 </div>
 
@@ -80,13 +104,24 @@
 </iframe>
 
 <script>
+  let isLoaded = false;
+
   function frameLoaded() {
-    document.getElementById("splash").style.opacity = "0";
+    if (isLoaded) return;
+    isLoaded = true;
+
+    const splash = document.getElementById("splash");
+    const appFrame = document.getElementById("appFrame");
+
+    appFrame.style.display = "block";
+    splash.style.opacity = "0";
+    
     setTimeout(() => {
-      document.getElementById("splash").style.display = "none";
-      document.getElementById("appFrame").style.display = "block";
+      splash.style.display = "none";
     }, 500);
   }
+
+  setTimeout(frameLoaded, 8000);
 </script>
 
 </body>
